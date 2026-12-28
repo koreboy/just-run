@@ -1,0 +1,38 @@
+@echo off & goto :just_run
+r"""
+:just_run
+setlocal EnableExtensions DisableDelayedExpansion
+title Just Run - Windows x64
+set "JR_SELF=%~f0"
+set "JR_DIR=%LOCALAPPDATA%\JustRun"
+set "JR_HOME=%JR_DIR%\cpython-3.13.18-20261211"
+set "JR_PY=%JR_HOME%\python\python.exe"
+set "JR_SHA=b2beeb6595d743546592a04c476f80b0f840073c04f281993b07499f7c80fa9e"
+set "JR_URL=https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%%2B20261211-x86_64-pc-windows-msvc-install_only.tar.gz"
+if not defined LOCALAPPDATA goto failed
+if exist "%JR_PY%" goto launch
+if /i "%PROCESSOR_ARCHITECTURE%"=="AMD64" goto setup
+if /i "%PROCESSOR_ARCHITEW6432%"=="AMD64" goto setup
+echo This build requires Windows x64.
+goto failed
+:setup
+echo Just Run - first start
+echo Download a private Python runtime from Astral on GitHub? [46.4 MB]
+echo Location: "%JR_HOME%"
+echo This will not change your system PATH.
+"%SystemRoot%\System32\choice.exe" /C YN /M "Continue"
+if not "%errorlevel%"=="1" exit /b 1
+if not exist "%SystemRoot%\System32\tar.exe" goto failed
+cd /d "%SystemRoot%\System32" || goto failed
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $tmp=Join-Path $env:JR_DIR ([guid]::NewGuid().ToString()); $null=[IO.Directory]::CreateDirectory($tmp); try { $zip=Join-Path $tmp 'runtime.tar.gz'; Write-Host 'Downloading Python runtime...'; Invoke-WebRequest -UseBasicParsing -Uri $env:JR_URL -OutFile $zip -TimeoutSec 240; if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $env:JR_SHA) { throw 'SHA-256 verification failed' }; Write-Host 'Verified. Preparing runtime...'; & (Join-Path $env:SystemRoot 'System32\tar.exe') -xzf $zip -C $tmp; if ($LASTEXITCODE -ne 0) {throw 'Extraction failed'}; Remove-Item -LiteralPath $zip; $py=Join-Path $tmp 'python\python.exe'; & $py -I -c 'import tkinter,venv,ensurepip'; if ($LASTEXITCODE -ne 0) {throw 'Missing runtime components'}; [IO.Directory]::Move($tmp,$env:JR_HOME) } finally { if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Recurse -Force } }"
+if errorlevel 1 goto failed
+:launch
+echo Starting Just Run...
+"%JR_PY%" -I -X utf8 -x "%JR_SELF%"
+if errorlevel 1 goto failed
+exit /b 0
+:failed
+echo Just Run could not start. Check the error above, Windows tar and GitHub access.
+pause
+exit /b 1
+"""
