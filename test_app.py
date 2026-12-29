@@ -102,3 +102,22 @@ class Tests(unittest.TestCase):
         app.execute(plan, "main.py", run)
         self.assertIn("Virtual environment: True", output[-1])
         self.assertIn("Manifest: True", output[-1])
+
+
+class LanguageTests(unittest.TestCase):
+    def test_switch_preserves_inspected_copy(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(app, "LANG", "ko"):
+            root = Path(tmp)
+            (root / "project").mkdir()
+            plan = app.prepare(str(root / "project"), root / "work")
+            self.assertIn("분석 전용", plan.summary())
+            app.LANG = "en"
+            self.assertIn("Inspect only", plan.summary())
+            self.assertIn("Local project · project", plan.summary())
+            self.assertEqual(len(list((root / "work").iterdir())), 1)
+
+    def test_demo_language(self):
+        with patch.object(app, "LANG", "ko"):
+            self.assertIn("성공", app.demo_code())
+            app.LANG = "en"
+            self.assertIn("successfully", app.demo_code())

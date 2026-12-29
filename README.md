@@ -3,6 +3,8 @@
 <p align="center">Windows x64 &nbsp; · &nbsp; Korean desktop interface &nbsp; · &nbsp; 0.4 Preview</p>
 <p align="center"><a href="https://github.com/koreboy/just-run/releases/tag/v0.4.0"><b>Download for Windows</b></a> &nbsp; · &nbsp; <a href="docs/README.ko.md">한국어 사용법</a> &nbsp; · &nbsp; <a href="https://github.com/koreboy/just-run/issues">Report an issue</a></p>
 
+**0.5 development build** — The source and regenerated CMD include a 한국어 / English selector in the header. Choose a language while idle. The initial setup prompt follows Windows. Existing logs and project content keep their original language. The release linked above is still 0.4.
+
 Paste a public repository URL or pick a local folder. Just Run makes a working copy and shows the scripts and dependencies it found. You decide whether to install packages and run the script in a fresh virtual environment.
 
 ![Illustrated Korean launcher with English instructions for trying the offline demo](docs/launcher.svg)
