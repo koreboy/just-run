@@ -8,3 +8,4 @@ exports/
 *.json
 !sample.json
 *.pyzw
+JustRun-Win64.exe

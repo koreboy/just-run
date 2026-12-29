@@ -1,4 +1,4 @@
-"""Just Run 0.3 — inspect first, run trusted Python projects only."""
+"""Just Run 0.4 — inspect first, run trusted Python projects only."""
 import argparse
 import io
 import json
@@ -49,7 +49,7 @@ def repository(url):
 
 
 def download(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "JustRun-Desktop/0.3"})
+    req = urllib.request.Request(url, headers={"User-Agent": "JustRun-Desktop/0.4"})
     try:
         with urllib.request.urlopen(req, timeout=25) as res:
             data = res.read(LIMIT + 1)
@@ -210,7 +210,7 @@ def gui():
     import tkinter as tk
     from tkinter import ttk, filedialog, messagebox
     root = tk.Tk()
-    root.title("Just Run   /   0.3")
+    root.title("Just Run   /   0.4")
     root.geometry("820x690")
     root.minsize(710, 630)
     bg, dark, muted, blue = "#f2f5fa", "#152239", "#50617a", "#214deb"
