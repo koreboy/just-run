@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="238" viewBox="0 0 1040 238">
+<rect width="1040" height="238" rx="18" fill="#11213b"/>
+<g font-family="Segoe UI,Noto Sans CJK KR,sans-serif" fill="#fff">
+<text x="40" y="50" font-size="16" font-weight="bold" fill="#82e2cd" letter-spacing="2">DEMO OUTPUT</text>
+<g font-size="21" fill="#d5e6ff">
+<text x="40" y="92">Just Run | Demo</text>
+<text x="40" y="127">프로젝트 실행 성공!</text>
+<text x="40" y="162">Python 3.12.16</text>
+<text x="40" y="197">독립 패키지 환경: True</text></g>
+<path d="M390 34V204" stroke="#405373"/>
+<text x="442" y="89" font-size="30" font-weight="bold">The demo ran in its own venv.</text>
+<text x="442" y="139" font-size="19" fill="#c0cfe8">Look for <tspan fill="#82e2cd" font-weight="bold">True</tspan> on the last line of the demo.</text>
+<text x="442" y="174" font-size="19" fill="#c0cfe8">Your Python version may differ.</text>
+</g></svg>
