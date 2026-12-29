@@ -1,9 +1,9 @@
 <h1 align="center">Just Run</h1>
 <p align="center"><strong>Run a Python project from GitHub on Windows without setting up Python by hand.</strong></p>
-<p align="center">Windows x64 &nbsp; · &nbsp; Korean desktop interface &nbsp; · &nbsp; 0.4 Preview</p>
-<p align="center"><a href="https://github.com/koreboy/just-run/releases/tag/v0.4.0"><b>Download for Windows</b></a> &nbsp; · &nbsp; <a href="docs/README.ko.md">한국어 사용법</a> &nbsp; · &nbsp; <a href="https://github.com/koreboy/just-run/issues">Report an issue</a></p>
+<p align="center">Windows x64 &nbsp; · &nbsp; 한국어 / English &nbsp; · &nbsp; 0.5 Preview</p>
+<p align="center"><a href="https://github.com/koreboy/just-run/releases/tag/v0.5.0"><b>Download for Windows</b></a> &nbsp; · &nbsp; <a href="docs/README.ko.md">한국어 사용법</a> &nbsp; · &nbsp; <a href="https://github.com/koreboy/just-run/issues">Report an issue</a></p>
 
-**0.5 development build** — The source and regenerated CMD include a 한국어 / English selector in the header. Choose a language while idle. The initial setup prompt follows Windows. Existing logs and project content keep their original language. The release linked above is still 0.4.
+**New in 0.5** — Switch between Korean and English from the header. Choose a language while idle. The initial setup prompt follows Windows. Existing logs and project content keep their original language.
 
 Paste a public repository URL or pick a local folder. Just Run makes a working copy and shows the scripts and dependencies it found. You decide whether to install packages and run the script in a fresh virtual environment.
 
